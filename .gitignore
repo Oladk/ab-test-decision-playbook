@@ -1,0 +1,7 @@
+# Raw data is downloaded with scripts/get_data.py, never committed
+data/raw/
+*.duckdb
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+kaggle.json
