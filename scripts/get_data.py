@@ -4,6 +4,7 @@ Needs a Kaggle account and an API token (see https://www.kaggle.com/docs/api).
 """
 from pathlib import Path
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -13,7 +14,7 @@ if (RAW / "cookie_cats.csv").exists():
     print("cookie_cats.csv already present, nothing to do.")
 else:
     subprocess.run(
-        ["kaggle", "datasets", "download", "-d", "yufengsui/mobile-games-ab-testing",
+        [sys.executable, "-m", "kaggle", "datasets", "download", "yufengsui/mobile-games-ab-testing",
          "-p", str(RAW), "--unzip"],
         check=True,
     )

@@ -8,7 +8,7 @@ The team moved the first gate from level 30 to level 40, then assigned new playe
 
 ## The question
 
-**Should we keep the first gate at level 40, or go back to level 30?**
+**Should we move the first gate to level 40, or keep it at level 30?**
 
 ## Stakeholders
 
@@ -22,9 +22,9 @@ The team moved the first gate from level 30 to level 40, then assigned new playe
 | Finance | An order of magnitude of the money at stake, with assumptions stated |
 | Leadership | A one-page decision with the risk explained in plain words |
 
-## Success criteria (fixed before reading the results)
+## Success criteria (written as a pre-launch plan would fix them)
 
-- Primary metric: day-7 retention. The later gate is kept only if day-7 retention does not drop.
+- Primary metric: day-7 retention. The later gate is rolled out only if day-7 retention does not drop.
 - Guardrails: day-1 retention and game rounds in the first 14 days should not drop.
 - Significance level 5%, two-sided tests.
 - The experiment must pass basic health checks (split, duplicates, missing values) before results are read.
@@ -36,10 +36,11 @@ The team moved the first gate from level 30 to level 40, then assigned new playe
 
 ## Deliverables
 
-1. Health check of the experiment (notebook 1)
-2. Results on the primary metric and guardrails (notebook 2)
-3. Confidence and power analysis (notebook 3)
-4. Impact sizing and decision (notebook 4)
+0. First look at the export and consistency checks (notebook 0)
+1. Can the test be trusted: split, groups before any gate, sensitivity of the result (notebook 1)
+2. Did retention change, and why (notebook 2)
+3. How sure are we: bootstrap and power (notebook 3)
+4. What it costs, and the decision (notebook 4)
 5. Two common mistakes explained (notebook 5)
 6. Decision memo in French for leadership (`decision_memo_fr.md`)
 7. Reusable experiment template and pre-launch checklist

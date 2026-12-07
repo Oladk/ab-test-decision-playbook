@@ -14,7 +14,7 @@ Fill this in and get it agreed **before** launch. Results are read against this 
 
 ## 3. Metrics
 
-| Role | Metric | Definition (link to the metric dictionary) | Expected direction |
+| Role | Metric | Definition (link to the metric definitions) | Expected direction |
 |---|---|---|---|
 | Primary (one only) | | | |
 | Guardrail | | | Must not drop |
