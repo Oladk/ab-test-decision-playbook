@@ -2,6 +2,8 @@
 
 A product team changed one thing in a mobile game and ran an A/B test on 90,189 new players. This repository goes from the raw test export to a decision a manager can sign. It checks the experiment first, then reads the results, sizes the impact, and writes the recommendation.
 
+*Short on time? The [one-page summary](docs/one_page_summary.md) takes two minutes.*
+
 **Decision: keep the first gate at level 30.** Moving it to level 40 lowered day-7 retention by 0.82 points (19.02% to 18.20%, p = 0.0016) and improved no other metric. The test had a split problem: the treatment group holds about 789 more players than planned. The decision survives it: without those players the drop is 0.50 to 0.69 points, and no scenario favors the later gate.
 
 ![Day-1 and day-7 retention by version](reports/figures/retention_by_group.png)
