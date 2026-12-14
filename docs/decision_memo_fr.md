@@ -22,7 +22,7 @@ Une porte plus tardive ne fait pas jouer davantage, et la rétention à 7 jours 
 
 ## Un défaut du test, et pourquoi la décision tient
 
-- **Le défaut.** Le groupe « porte au niveau 40 » compte 789 joueurs de plus que prévu (49,6 % / 50,4 %). Parmi les joueurs de moins de 20 parties, pour qui les deux versions sont le même jeu, ce groupe compte aussi plus de joueurs peu engagés (54,5 % contre 53,6 %). La porte ne peut pas en être la cause. Le groupe contient donc peut-être quelques centaines de joueurs en trop (doublons, comptes de test), ce qui tirerait sa rétention vers le bas sans lien avec la porte.
+- **Le défaut.** Le groupe « porte au niveau 40 » compte 789 joueurs de plus que le groupe « porte au niveau 30 » (50,4 % des joueurs au lieu de 50 %). Parmi les joueurs de moins de 20 parties, pour qui les deux versions sont le même jeu, ce groupe compte aussi plus de joueurs peu engagés (54,5 % contre 53,6 %). La porte ne peut pas en être la cause. Le groupe contient donc peut-être quelques centaines de joueurs en trop (doublons, comptes de test), ce qui tirerait sa rétention vers le bas sans lien avec la porte.
 - **Ce qui ne change pas.** En retirant ces joueurs selon des hypothèses défavorables à notre conclusion, la baisse reste comprise entre 0,50 et 0,69 point. Aucun scénario ne donne l'avantage à la porte au niveau 40. Dans le pire cas, la baisse n'est plus significative au seuil de 5 % (p = 0,056).
 - **Ce que le test pouvait voir.** Il détectait de façon fiable une baisse de 0,73 point ou plus. Une baisse de 0,5 point n'aurait été vue qu'une fois sur deux.
 

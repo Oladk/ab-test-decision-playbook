@@ -1,0 +1,246 @@
+{
+ "meta": {
+  "title": "Test A/B : faut-il déplacer la porte ?",
+  "author": "Ronald Oladé Dossou-Kohi",
+  "footer": "Décision sur un test A/B | données publiques Cookie Cats | décembre 2026"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Test A/B : garder la première porte au niveau 30",
+   "subtitle": "De l'export brut d'un test sur 90 189 nouveaux joueurs à une décision qu'un responsable peut signer",
+   "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. Ronald Oladé Dossou-Kohi, décembre 2026."
+  },
+  {
+   "type": "stats",
+   "title": "Quatre chiffres résument la décision",
+   "stats": [
+    {
+     "value": "−0,82",
+     "label": "point de rétention à 7 jours avec la porte au niveau 40 (19,02 % à 18,20 %, p = 0,0016)",
+     "tone": "focus"
+    },
+    {
+     "value": "+789",
+     "label": "joueurs de plus dans le groupe « niveau 40 » que dans le groupe « niveau 30 » (50,4 % au lieu de 50 %, p = 0,0086)",
+     "tone": "alerte"
+    },
+    {
+     "value": "−0,50",
+     "label": "à −0,69 point après retrait des joueurs en surplus, selon les scénarios : rien ne plaide pour le niveau 40",
+     "tone": "nuit"
+    },
+    {
+     "value": "4,5 %",
+     "label": "de coût d'acquisition en plus par joueur encore actif au 7ᵉ jour, avec la baisse observée",
+     "tone": "nuit"
+    }
+   ],
+   "takeaway": "Déplacer la porte au niveau 40 fait baisser la rétention et n'améliore aucun autre indicateur. Recommandation : garder la porte au niveau 30, la version actuelle."
+  },
+  {
+   "type": "process",
+   "title": "La démarche : vérifier le test avant de lire le résultat",
+   "steps": [
+    {
+     "h": "Contrôler",
+     "t": "Répartition des joueurs entre les deux versions, et groupes comparés avant la porte."
+    },
+    {
+     "h": "Mesurer",
+     "t": "Rétention à 7 jours (indicateur principal), rétention à 1 jour et parties jouées (garde-fous)."
+    },
+    {
+     "h": "Éprouver",
+     "t": "Retirer les joueurs en surplus selon des scénarios défavorables à la conclusion.",
+     "focus": true
+    },
+    {
+     "h": "Chiffrer",
+     "t": "Ce que le test pouvait voir, et ce que la baisse coûte en joueurs et en argent."
+    },
+    {
+     "h": "Décider",
+     "t": "Une recommandation, ses limites et le plan de suivi."
+    }
+   ],
+   "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %."
+  },
+  {
+   "type": "chart",
+   "title": "Avec la porte au niveau 40, la rétention à 7 jours baisse ; la rétention à 1 jour ne bouge pas nettement",
+   "chart": {
+    "kind": "bar",
+    "pct": true,
+    "format": "0.0%",
+    "labels": [
+     "Rétention à 1 jour",
+     "Rétention à 7 jours"
+    ],
+    "series": [
+     {
+      "name": "Porte au niveau 30 (actuelle)",
+      "values": [
+       0.4482,
+       0.1902
+      ],
+      "tone": "nuit"
+     },
+     {
+      "name": "Porte au niveau 40 (testée)",
+      "values": [
+       0.4423,
+       0.182
+      ],
+      "tone": "mauvais"
+     }
+    ]
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "À 7 jours : −0,82 point, intervalle de −1,33 à −0,31 point.",
+    "À 1 jour : −0,59 point, non concluant (p = 0,074).",
+    "Parties jouées en 14 jours (médiane) : 16 contre 17, non concluant.",
+    "Aucun indicateur ne s'améliore avec la porte au niveau 40."
+   ],
+   "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %."
+  },
+  {
+   "type": "chart",
+   "title": "Le test a un défaut de répartition, mais la décision y résiste",
+   "chart": {
+    "kind": "bar",
+    "pct": true,
+    "format": "0.0%",
+    "labels": [
+     "Porte au niveau 30",
+     "Porte au niveau 40"
+    ],
+    "series": [
+     {
+      "name": "Joueurs de moins de 20 parties",
+      "values": [
+       0.5361,
+       0.5453
+      ]
+     }
+    ],
+    "highlight": [
+     "Porte au niveau 40"
+    ],
+    "highlightTone": "alerte",
+    "valMin": 0,
+    "valMax": 0.7
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "Graphique : joueurs avec moins de 20 parties, pour qui les deux versions sont le même jeu (p = 0,0056).",
+    "Le groupe « niveau 40 » compte 789 joueurs de plus que l'autre, et plus de joueurs peu engagés.",
+    "La porte ne peut pas causer cela : sans doute des doublons ou des comptes de test.",
+    "Sans eux, la baisse va de 0,50 à 0,69 point : rien ne plaide pour le niveau 40."
+   ],
+   "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %. Avant 20 parties, les deux versions sont le même jeu."
+  },
+  {
+   "type": "table",
+   "title": "Ce que le test pouvait voir, et ce que la baisse coûte",
+   "header": [
+    "Question",
+    "Réponse"
+   ],
+   "colW": [
+    4.0,
+    5.0
+   ],
+   "rows": [
+    [
+     "Plus petite baisse visible de façon fiable (puissance de 80 %)",
+     "0,73 point"
+    ],
+    [
+     "Chance de voir une baisse de 0,5 point",
+     "49 %"
+    ],
+    [
+     "Joueurs nécessaires pour voir 0,5 point",
+     "environ 96 000 par groupe"
+    ],
+    [
+     "Joueurs actifs au 7ᵉ jour perdus pour 100 000 installations",
+     "500 à 820, jusqu'à 1 330 avec l'intervalle de confiance"
+    ],
+    [
+     "Coût d'acquisition d'un joueur actif au 7ᵉ jour",
+     "+4,5 % avec la baisse observée"
+    ]
+   ],
+   "fontSize": 12,
+   "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %."
+  },
+  {
+   "type": "table",
+   "title": "La décision et le plan de suivi",
+   "header": [
+    "Action",
+    "Pour qui",
+    "Délai",
+    "Indicateur de suivi"
+   ],
+   "colW": [
+    4.6,
+    1.5,
+    1.0,
+    1.9
+   ],
+   "rows": [
+    [
+     "1. Garder la première porte au niveau 30 et ne pas déployer la version testée",
+     "Live Ops",
+     "Immédiat",
+     "Rétention à 7 jours d'au moins 19,0 % sur 4 semaines"
+    ],
+    [
+     "2. Trouver l'origine des joueurs en surplus (doublons, comptes de test) avant le prochain test",
+     "Équipe data",
+     "1 mois",
+     "Écart de répartition"
+    ],
+    [
+     "3. Ajouter un contrôle de répartition et des groupes avant la porte à la liste de lancement",
+     "Équipe data",
+     "1 mois",
+     "Tests lancés avec le contrôle"
+    ],
+    [
+     "4. Tester l'hypothèse de la pause : porte au niveau 25, ou pause au niveau 30 sans paiement, avec environ 96 000 joueurs par groupe",
+     "Game Design",
+     "Trimestre",
+     "Rétention à 7 jours"
+    ]
+   ],
+   "fontSize": 11,
+   "source": "Ne pas lire un test avant sa fin, ni découper ses résultats par une variable que le changement modifie."
+  },
+  {
+   "type": "bullets",
+   "title": "Limites et prochaines étapes",
+   "bullets": [
+    {
+     "text": "Limites",
+     "bold": true
+    },
+    "La répartition n'est pas celle prévue : dans le pire scénario, l'intervalle touche tout juste zéro (p = 0,056).",
+    "Une baisse plus petite que 0,73 point pouvait passer inaperçue.",
+    "La valeur d'un joueur et le coût d'une installation sont des hypothèses, à fournir par la monétisation et l'acquisition.",
+    "Un seul jeu, sans revenus ni pays : les résultats ne se transposent pas tels quels.",
+    {
+     "text": "Prochaines étapes",
+     "bold": true
+    },
+    "Relancer le contrôle de répartition dès les premiers jours de chaque test.",
+    "Mesurer aussi les revenus des joueurs si l'on veut un jour déplacer la porte."
+   ],
+   "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %."
+  }
+ ]
+}

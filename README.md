@@ -4,11 +4,13 @@ A product team changed one thing in a mobile game and ran an A/B test on 90,189 
 
 *Short on time? The [one-page summary](docs/one_page_summary.md) takes two minutes.*
 
-**Decision: keep the first gate at level 30.** Moving it to level 40 lowered day-7 retention by 0.82 points (19.02% to 18.20%, p = 0.0016) and improved no other metric. The test had a split problem: the treatment group holds about 789 more players than planned. The decision survives it: without those players the drop is 0.50 to 0.69 points, and no scenario favors the later gate.
+**Decision: keep the first gate at level 30.** Moving it to level 40 lowered day-7 retention by 0.82 points (19.02% to 18.20%, p = 0.0016) and improved no other metric. The test had a split problem: the treatment group holds 789 more players than the control group (50.4% of players instead of 50%). The decision survives it: without the surplus players the drop is 0.50 to 0.69 points, and no scenario favors the later gate.
 
 ![Day-1 and day-7 retention by version](reports/figures/retention_by_group.png)
 
-**En bref (français).** Le test porte sur 90 189 nouveaux joueurs. Avec la porte au niveau 40, la rétention à 7 jours baisse de 0,82 point. Le groupe « porte au niveau 40 » compte environ 789 joueurs de trop, peut-être des doublons ou des comptes de test : sans eux, la baisse va de 0,50 à 0,69 point, et aucun scénario ne donne l'avantage à la porte au niveau 40. Recommandation : garder la porte au niveau 30, qui est la version actuelle. Détails : [note de décision](docs/decision_memo_fr.md).
+**En bref (français).** Le test porte sur 90 189 nouveaux joueurs. Avec la porte au niveau 40, la rétention à 7 jours baisse de 0,82 point. Le groupe « porte au niveau 40 » compte 789 joueurs de plus que le groupe « niveau 30 » (50,4 % au lieu de 50 %), peut-être des doublons ou des comptes de test : sans les joueurs en surplus, la baisse va de 0,50 à 0,69 point, et aucun scénario ne donne l'avantage à la porte au niveau 40. Recommandation : garder la porte au niveau 30, qui est la version actuelle. Détails : [note de décision](docs/decision_memo_fr.md).
+
+**Livrables (français) :** [présentation](livrables/Test_AB_deplacer_la_porte.pdf) ([PowerPoint](livrables/Test_AB_deplacer_la_porte.pptx)) et [note d'une page](livrables/Note_decision_test_AB.pdf), produites par [`scripts/construire_livrables.py`](scripts/construire_livrables.py) à partir de [`reports/chiffres_cles.csv`](reports/chiffres_cles.csv).
 
 ## Key results
 
@@ -19,7 +21,7 @@ A product team changed one thing in a mobile game and ran an A/B test on 90,189 
 | Day-1 retention (guardrail) | 44.82% | 44.23% | -0.59 pts, not conclusive |
 | Median rounds, first 14 days (guardrail) | 17 | 16 | not conclusive (p = 0.050) |
 
-1. **The split is off, and the check goes further than the usual test.** The treatment group has 789 more players than planned (p = 0.0086). Among players with fewer than 20 rounds, for whom both versions are the same game, it also holds more low-engagement players (54.5% vs 53.6%, p = 0.006). The gate cannot cause that, so the likely cause is extra players in the treatment group, flagged to Data Engineering.
+1. **The split is off, and the check goes further than the usual test.** The treatment group has 789 more players than the control group (50.4% instead of 50%, p = 0.0086). Among players with fewer than 20 rounds, for whom both versions are the same game, it also holds more low-engagement players (54.5% vs 53.6%, p = 0.006). The gate cannot cause that, so the likely cause is extra players in the treatment group, flagged to Data Engineering.
 2. **The decision survives it.** Removing those players under scenarios unfavorable to the conclusion leaves a drop of 0.50 to 0.69 points (p from 0.008 to 0.056). The estimate stays negative in every scenario; in the worst one, the 95% interval just includes zero. A bootstrap gives the same interval as the z-test.
 3. **Where the drop sits.** The treatment group has fewer players who come back on both day 1 and day 7 (-0.63 points) and more who come back on neither day (+0.78 points). That fits an effect of the gate, but also the extra low-engagement players. A forced break that keeps players from tiring of the game is a hypothesis for Game Design to test, not a finding.
 4. **The test could see a drop of 0.73 points or more.** A drop of 0.5 points would have been caught only half of the time. Detecting 0.5 points needs about 96,000 players per group.
@@ -36,7 +38,7 @@ The same method applies to any product change with a yes/no outcome: a new check
 
 | Team | Start here |
 |---|---|
-| Leadership | [Decision memo (French)](docs/decision_memo_fr.md), section "Decision" of [notebook 4](notebooks/04_what_it_costs_and_the_decision.ipynb) |
+| Leadership | [One-page note](livrables/Note_decision_test_AB.pdf) and [deck](livrables/Test_AB_deplacer_la_porte.pdf) (French), [decision memo (French)](docs/decision_memo_fr.md), section "Decision" of [notebook 4](notebooks/04_what_it_costs_and_the_decision.ipynb) |
 | Game Design / Product | [Notebook 2](notebooks/02_did_retention_change_and_why.ipynb), [stakeholder briefs](docs/stakeholder_briefs.md) |
 | Live Ops | Follow-up plan in [notebook 4](notebooks/04_what_it_costs_and_the_decision.ipynb) |
 | Data Engineering | [Notebook 0](notebooks/00_first_look_at_the_data.ipynb), [notebook 1](notebooks/01_can_we_trust_the_test.ipynb), [data issues log](docs/data_issues_log.md), [pre-launch checklist](docs/pre_launch_checklist.md) |
