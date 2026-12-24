@@ -55,6 +55,29 @@ k["sensitivity_drop_min"], k["sensitivity_drop_max"] = min(drops), max(drops)
 k["sensitivity_p_min"], k["sensitivity_p_max"] = min(pvals), max(pvals)
 k["sensitivity_ci_high_max"] = max(highs)
 
+# Players who could reach the first gate: at least 30 rounds (one round per level at best).
+# This calculation was added after the first reading of the results, not planned before the test.
+def seen_effect(minimum):
+    seen = df[df.sum_gamerounds >= minimum]
+    sc, st = seen[seen.version == "gate_30"], seen[seen.version == "gate_40"]
+    x, n = [st.retention_7.sum(), sc.retention_7.sum()], [len(st), len(sc)]
+    lo, hi = confint_proportions_2indep(x[0], n[0], x[1], n[1], method="wald")
+    return sc, st, len(seen) / len(df), lo, hi, proportions_ztest(x, n)[1]
+
+
+sc, st, share_seen, lo, hi, p_seen = seen_effect(30)
+k["seen_gate_30"], k["seen_gate_40"], k["seen_share"] = len(sc), len(st), share_seen
+k["seen_split_p"] = stats.chisquare([len(sc), len(st)]).pvalue
+k["seen_d7_gate_30"], k["seen_d7_gate_40"] = sc.retention_7.mean(), st.retention_7.mean()
+k["seen_d7_difference"] = k["seen_d7_gate_40"] - k["seen_d7_gate_30"]
+k["seen_d7_ci_low"], k["seen_d7_ci_high"], k["seen_d7_p"] = lo, hi, p_seen
+k["gate_effect_all_installs"] = share_seen * k["seen_d7_difference"]
+k["gate_effect_ci_low"], k["gate_effect_ci_high"] = share_seen * lo, share_seen * hi
+k["seen_median_rounds_30"], k["seen_median_rounds_40"] = sc.sum_gamerounds.median(), st.sum_gamerounds.median()
+k["seen_rounds_p"] = stats.mannwhitneyu(st.sum_gamerounds, sc.sum_gamerounds).pvalue
+for minimum in (20, 25, 35):
+    k[f"seen_{minimum}_p"] = seen_effect(minimum)[-1]
+
 # Notebook 3: smallest drop the test could see at 80% power, and players needed for 0.5 points.
 base = k["d7_gate_30"]
 power = NormalIndPower()
@@ -63,11 +86,10 @@ k["minimum_detectable_drop"] = brentq(lambda d: pw(d) - 0.80, 1e-4, 0.05)
 k["power_for_half_point"] = pw(0.005)
 k["players_per_group_for_half_point"] = power.solve_power(proportion_effectsize(base, base - 0.005), alpha=0.05, power=0.8)
 
-# Notebook 4: impact per 100,000 installs, between the cautious (worst scenario) and the observed drop.
-k["day7_players_lost_per_100k_low"] = k["sensitivity_drop_min"] * 100_000
-k["day7_players_lost_per_100k_high"] = -k["d7_difference"] * 100_000
-k["day7_players_lost_per_100k_ci_high"] = -k["d7_ci_low"] * 100_000
-k["cost_per_day7_player_increase"] = k["d7_gate_30"] / k["d7_gate_40"] - 1
+# Notebook 4: players linked to the gate per 100,000 installs (negative = more players with the later gate).
+k["gate_players_lost_per_100k"] = -k["gate_effect_all_installs"] * 100_000
+k["gate_players_lost_per_100k_ci_low"] = -k["gate_effect_ci_high"] * 100_000
+k["gate_players_lost_per_100k_ci_high"] = -k["gate_effect_ci_low"] * 100_000
 
 out = ROOT / "reports" / "chiffres_cles.csv"
 pd.Series(k, name="value").to_csv(out, header=True, index_label="figure")

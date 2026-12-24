@@ -1,14 +1,14 @@
 # A/B test decision playbook: should we move the gate?
 
+**Decision: keep the first gate at level 30.** Personal study on a public practice dataset, fictional assignment. Day-7 retention is 0.82 points lower with the gate at level 40 (19.02% to 18.20%, p = 0.0016), but only part of that gap can come from the gate. Among players who could reach it (30 rounds or more), the drop is 0.87 points and is not proven (95% CI -1.94 to +0.19, p = 0.11). Over all installs, that is about 0.32 points. Those players play slightly more (median 75 rounds instead of 72). Nothing shows more players coming back, and the export has no revenue, so we keep the current version.
+
+![Day-1 and day-7 retention by version](reports/figures/retention_by_group.png)
+
 A product team changed one thing in a mobile game and ran an A/B test on 90,189 new players. This repository goes from the raw test export to a decision a manager can sign. It checks the experiment first, then reads the results, sizes the impact, and writes the recommendation.
 
 *Short on time? The [one-page summary](docs/one_page_summary.md) takes two minutes.*
 
-**Decision: keep the first gate at level 30.** Moving it to level 40 lowered day-7 retention by 0.82 points (19.02% to 18.20%, p = 0.0016) and improved no other metric. The test had a split problem: the treatment group holds 789 more players than the control group (50.4% of players instead of 50%). The decision survives it: without the surplus players the drop is 0.50 to 0.69 points, and no scenario favors the later gate.
-
-![Day-1 and day-7 retention by version](reports/figures/retention_by_group.png)
-
-**En bref (français).** Le test porte sur 90 189 nouveaux joueurs. Avec la porte au niveau 40, la rétention à 7 jours baisse de 0,82 point. Le groupe « porte au niveau 40 » compte 789 joueurs de plus que le groupe « niveau 30 » (50,4 % au lieu de 50 %), peut-être des doublons ou des comptes de test : sans les joueurs en surplus, la baisse va de 0,50 à 0,69 point, et aucun scénario ne donne l'avantage à la porte au niveau 40. Recommandation : garder la porte au niveau 30, qui est la version actuelle. Détails : [note de décision](docs/decision_memo_fr.md).
+**En bref (français).** Le test porte sur 90 189 nouveaux joueurs. Avec la porte au niveau 40, moins de joueurs reviennent après 7 jours : 18,20 % au lieu de 19,02 %. Mais une partie de cet écart vient de joueurs qui n'ont jamais pu voir la porte. Chez les autres, la perte est probable mais pas prouvée. Elle vaut environ 0,3 point sur l'ensemble des joueurs. Recommandation : garder la porte au niveau 30, qui est la version actuelle (détails dans la [note de décision](docs/decision_memo_fr.md)).
 
 **Livrables (français) :** [présentation](livrables/Test_AB_deplacer_la_porte.pdf) ([PowerPoint](livrables/Test_AB_deplacer_la_porte.pptx)) et [note d'une page](livrables/Note_decision_test_AB.pdf), produites par [`scripts/construire_livrables.py`](scripts/construire_livrables.py) à partir de [`reports/chiffres_cles.csv`](reports/chiffres_cles.csv).
 
@@ -20,13 +20,17 @@ A product team changed one thing in a mobile game and ran an A/B test on 90,189 
 | Day-7 retention (primary) | 19.02% | 18.20% | -0.82 pts, 95% CI -1.33 to -0.31 |
 | Day-1 retention (guardrail) | 44.82% | 44.23% | -0.59 pts, not conclusive |
 | Median rounds, first 14 days (guardrail) | 17 | 16 | not conclusive (p = 0.050) |
+| **Players who could reach the gate (30 rounds or more)** | 16,656 | 16,613 | balanced (p = 0.81) |
+| Their day-7 retention | 43.88% | 43.00% | -0.87 pts, 95% CI -1.94 to +0.19, not proven |
+| Their median rounds | 72 | 75 | +3 rounds (p < 0.001) |
 
-1. **The split is off, and the check goes further than the usual test.** The treatment group has 789 more players than the control group (50.4% instead of 50%, p = 0.0086). Among players with fewer than 20 rounds, for whom both versions are the same game, it also holds more low-engagement players (54.5% vs 53.6%, p = 0.006). The gate cannot cause that, so the likely cause is extra players in the treatment group, flagged to Data Engineering.
-2. **The decision survives it.** Removing those players under scenarios unfavorable to the conclusion leaves a drop of 0.50 to 0.69 points (p from 0.008 to 0.056). The estimate stays negative in every scenario; in the worst one, the 95% interval just includes zero. A bootstrap gives the same interval as the z-test.
-3. **Where the drop sits.** The treatment group has fewer players who come back on both day 1 and day 7 (-0.63 points) and more who come back on neither day (+0.78 points). That fits an effect of the gate, but also the extra low-engagement players. A forced break that keeps players from tiring of the game is a hypothesis for Game Design to test, not a finding.
-4. **The test could see a drop of 0.73 points or more.** A drop of 0.5 points would have been caught only half of the time. Detecting 0.5 points needs about 96,000 players per group.
-5. **It matters in practice.** About 500 to 820 fewer day-7 players per 100,000 installs. With the observed drop, each day-7 player costs 4.5% more to acquire.
-6. **Two common mistakes are shown with numbers.** Stopping a test at the first good-looking day raised false alarms from 5.6% to 26.5% in a simulation. Splitting results by rounds played (a variable the change itself affects) tells a misleading story.
+1. **The split is off, and the check goes further than the usual test.** The treatment group has 789 more players than the control group (50.4% instead of 50%, p = 0.0086). Among players with fewer than 20 rounds, for whom both versions are the same game, it also holds more low-engagement players (54.5% vs 53.6%, p = 0.006). The gate cannot cause that, and its cause is unknown. This gap does not cross the usual alarm line for a split (p below 0.001), but it is enough to look further.
+2. **Only part of the drop can come from the gate.** For players under 30 rounds, both versions are the same game, and the whole surplus sits among them. Among the 33,269 players who could reach the gate, the groups are balanced and the drop is 0.87 points, not proven. That is about 0.32 points over all installs (-0.72 to +0.07). This calculation was chosen after a first reading of the results. Moving the cut between 20 and 35 rounds gives p from 0.04 to 0.11.
+3. **The decision also survives the split problem.** Removing those players under scenarios unfavorable to the conclusion leaves a drop of 0.50 to 0.69 points (p from 0.008 to 0.056). The estimate stays negative in every scenario; in the worst one, the 95% interval just includes zero. A bootstrap gives the same interval as the z-test.
+4. **Where the drop sits.** The treatment group has fewer players who come back on both day 1 and day 7 (-0.63 points) and more who come back on neither day (+0.78 points). That fits an effect of the gate, but also the surplus of low-engagement players. A forced break that keeps players from tiring of the game is a hypothesis for Game Design to test, not a finding.
+5. **The test could see a drop of 0.73 points or more.** A drop of 0.5 points would have been caught only half of the time. Detecting 0.5 points needs about 96,000 players per group.
+6. **What it means in players.** About 320 fewer day-7 players per 100,000 installs can be linked to the gate, with a range from 70 more to 720 fewer.
+7. **Two common mistakes are shown with numbers.** Stopping a test at the first good-looking day raised false alarms from 5.6% to 26.5% in a simulation. Splitting results by rounds played (a variable the change itself affects) tells a misleading story.
 
 ## The case
 
@@ -98,9 +102,11 @@ The download uses the Kaggle API, which needs a free Kaggle account and an API t
 
 - This is a public dataset, widely used for practice.
 - The export has no revenue, country, device, channel or install date. Money figures are illustrative and based on stated assumptions, and no segment results are reported.
+- A gate also earns money, and this test does not measure it. If the later gate earns more, the decision must be reviewed.
+- "Could reach the gate" means 30 rounds or more, assuming at least one round per level. The export does not give the level reached.
 - Only day-1 and day-7 retention are available. Long-term effects are not visible.
 - The exact definition of the retention flags is not documented: 87 players with no round at all are flagged as back on day 1 (notebook 0).
-- The cause of the split gap is unknown. The sensitivity scenarios are what-if cases, not estimates.
+- The treatment group holds 789 more players than the control group (50.4% instead of 50%). The cause is unknown (the export has no duplicate id). The whole surplus sits among players under 30 rounds, who could not see the gate. Without the surplus players the drop is 0.50 to 0.69 points and no scenario favors the later gate, but the scenarios are what-if cases, not estimates.
 
 ## Data
 
