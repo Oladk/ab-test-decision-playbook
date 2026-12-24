@@ -57,7 +57,7 @@
     },
     {
      "h": "Chiffrer",
-     "t": "Ce que le test pouvait voir, et ce que la baisse coûte en joueurs et en argent."
+     "t": "Ce que le test pouvait voir, et ce que la baisse coûte en joueurs."
     },
     {
      "h": "Décider",
@@ -173,7 +173,7 @@
     "Graphique : joueurs avec moins de 20 parties, pour qui les deux versions sont le même jeu (p = 0,0056).",
     "Le groupe « niveau 40 » compte 789 joueurs de plus que l'autre, et plus de joueurs peu engagés.",
     "La porte ne peut pas causer cela. La cause est inconnue.",
-    "Sans eux, la baisse va de 0,50 à 0,69 point."
+    "Sans eux, la baisse va de 0,50 à 0,55 point."
    ],
    "source": "Source : test A/B public du jeu Cookie Cats (Kaggle), 90 189 nouveaux joueurs ; calculs de l'auteur. Test z de deux proportions, intervalle de confiance à 95 %. Avant 20 parties, les deux versions sont le même jeu."
   },
@@ -199,7 +199,7 @@
     ],
     [
      "Joueurs nécessaires pour voir 0,5 point",
-     "environ 96 000 par groupe"
+     "environ 96 000 par groupe ; 57 000 si l'on prévoit de ne comparer que ceux qui peuvent voir la porte"
     ],
     [
      "Joueurs actifs au 7ᵉ jour perdus pour 100 000 installations",
@@ -248,7 +248,7 @@
      "Tests lancés avec le contrôle"
     ],
     [
-     "4. Tester l'hypothèse de la pause : porte au niveau 25, ou pause au niveau 30 sans paiement, avec environ 96 000 joueurs par groupe",
+     "4. Tester l'hypothèse de la pause : porte au niveau 25, ou pause au niveau 30 sans paiement, avec environ 57 000 installations par groupe, en comparant les joueurs qui peuvent voir la porte",
      "Game Design",
      "Trimestre",
      "Rétention à 7 jours"

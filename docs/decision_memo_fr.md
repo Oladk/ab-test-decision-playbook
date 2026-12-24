@@ -36,7 +36,7 @@ Les joueurs qui ont pu voir la porte jouent un peu plus (75 parties au lieu de 7
 ## Un défaut du test, et pourquoi la décision tient
 
 - **Le défaut.** Le groupe « porte au niveau 40 » compte 789 joueurs de plus que le groupe « porte au niveau 30 » (50,4 % des joueurs au lieu de 50 %). Parmi les joueurs de moins de 20 parties, pour qui les deux versions sont le même jeu, ce groupe compte aussi plus de joueurs peu engagés (54,5 % contre 53,6 %). La porte ne peut pas en être la cause. La cause est inconnue : l'export ne contient aucun identifiant en double. Tout le surplus se trouve chez les joueurs de moins de 30 parties, ce qui tire la rétention du groupe vers le bas sans lien avec la porte.
-- **Ce qui ne change pas.** En retirant ces joueurs selon des hypothèses défavorables à notre conclusion, la baisse reste comprise entre 0,50 et 0,69 point. Aucun scénario ne donne l'avantage à la porte au niveau 40. Dans le pire cas, la baisse n'est plus significative au seuil de 5 % (p = 0,056).
+- **Ce qui ne change pas.** En retirant ces joueurs selon des hypothèses défavorables à notre conclusion, la baisse va de 0,50 à 0,55 point si on les retire tous, et 0,69 au plus si on n'en retire que la moitié. Aucun scénario ne donne l'avantage à la porte au niveau 40. Dans le pire cas, la baisse n'est plus significative au seuil de 5 % (p = 0,056).
 - **Ce que le test pouvait voir.** Il détectait de façon fiable une baisse de 0,73 point ou plus. Une baisse de 0,5 point n'aurait été vue qu'une fois sur deux.
 
 ## Où se situe la baisse
@@ -58,5 +58,5 @@ Garder la porte au niveau 30, c'est garder la version actuelle : rien à déploy
 
 1. **Live Ops :** porte au niveau 30 pour tous les nouveaux joueurs, avec un suivi de la rétention à 1 et 7 jours pendant 4 semaines (alerte si la rétention à 7 jours passe sous 18,5 % pour 45 000 installations, ou sous 18,2 % pour 10 000).
 2. **Data Engineering :** expliquer l'écart de 789 joueurs (journaux d'affectation par jour d'installation et version de l'application) avant le prochain test, et ajouter la date d'installation, le pays et l'appareil dans les prochains exports.
-3. **Game Design :** tester l'hypothèse de la pause, par exemple une porte plus tôt (niveau 25) ou une pause au niveau 30 sans paiement, avec environ 96 000 joueurs par groupe pour détecter un écart de 0,5 point.
+3. **Game Design :** tester l'hypothèse de la pause, par exemple une porte plus tôt (niveau 25) ou une pause au niveau 30 sans paiement, avec environ 57 000 installations par groupe, en comparant les joueurs qui peuvent voir la porte, pour détecter un écart de 0,5 point.
 4. **Monétisation et Finance :** fournir la valeur d'un joueur actif au 7ᵉ jour pour chiffrer les prochains tests avant leur lancement.

@@ -19,6 +19,7 @@ To be checked before the first user enters the test.
 ## Monitoring while the test runs
 
 - [ ] Daily sample ratio check, with an alert below p = 0.001
+- [ ] Sample ratio check also among users who have not yet reached the change: the two versions are identical for them, so any gap is a data problem
 - [ ] Crash and error rates by version
 - [ ] No decision on the primary metric before the planned end date
 

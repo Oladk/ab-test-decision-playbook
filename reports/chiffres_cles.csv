@@ -20,8 +20,10 @@ d7_ci_high,-0.00312104421152628
 under_20_share_gate_30,0.5361073825503355
 under_20_share_gate_40,0.5452966651278331
 under_20_p,0.005626669499347559
+under_20_split_p,0.00013996059113604274
 sensitivity_drop_min,0.004988814317673368
 sensitivity_drop_max,0.0068772487016596495
+sensitivity_drop_max_all_removed,0.005503355704697982
 sensitivity_p_min,0.008192532492520114
 sensitivity_p_max,0.056129700085283535
 sensitivity_ci_high_max,0.00013032557474330735
@@ -43,10 +45,10 @@ seen_median_rounds_40,75.0
 seen_rounds_p,0.00010828431071685667
 seen_20_p,0.04102352561954507
 seen_25_p,0.06503158104923319
-seen_35_p,0.05545217920910632
 minimum_detectable_drop,0.007268303911789056
 power_for_half_point,0.48519906892298115
 players_per_group_for_half_point,95733.15870728802
+installs_per_group_seen_only,56830.60282236486
 gate_players_lost_per_100k,322.25906051233994
 gate_players_lost_per_100k_ci_low,-70.68072173028256
 gate_players_lost_per_100k_ci_high,715.1988427549624

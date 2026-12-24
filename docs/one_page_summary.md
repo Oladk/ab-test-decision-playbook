@@ -24,7 +24,7 @@ A mobile game team moved one thing: the first gate, where players must wait or p
 | Only part of it can come from the gate | Among players who could reach the gate: -0.87 points, not proven (p = 0.11), or about 0.32 points over all installs |
 | Those players play slightly more | Median 75 rounds instead of 72, without coming back more |
 | The test has a defect | The level-40 group holds 789 more players than the other, all of them under 30 rounds; cause unknown |
-| The decision survives the defect | Without those players, the drop is 0.50 to 0.69 points; no scenario favors level 40 |
+| The decision survives the defect | Without those players, the drop is 0.50 to 0.55 points (0.69 at most if only half are removed); no scenario favors level 40 |
 | It matters in practice | About 320 fewer day-7 players per 100,000 installs, from 70 more to 720 fewer |
 
 ![Day-1 and day-7 retention by version](../reports/figures/retention_by_group.png)
