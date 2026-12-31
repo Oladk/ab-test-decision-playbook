@@ -36,14 +36,14 @@ spec = {
          "subtitle": f"De l'export brut d'un test sur {num(k['players'])} nouveaux joueurs à une décision qu'un responsable peut signer",
          "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. "
                  "Ronald Oladé Dossou-Kohi, décembre 2026."},
-        {"type": "stats", "title": "Quatre chiffres résument la décision",
+        {"type": "stats", "title": "Déplacer la porte ne fait pas revenir plus de joueurs : la garder au niveau 30",
          "stats": [
-             {"value": f"{M}{num(drop * 100, 2)}", "label": f"point de rétention à 7 jours dans le groupe « niveau 40 » ({pct(k['d7_gate_30'], 2)} à {pct(k['d7_gate_40'], 2)}, {P}{p4(k['d7_p'])})", "tone": "nuit"},
-             {"value": f"+{num(k['split_gap'])}", "label": f"joueurs de plus dans le groupe « niveau 40 » que dans le groupe « niveau 30 » ({pct(k['share_gate_40'], 1)} au lieu de 50 %, {P}{p4(k['split_p'])})", "tone": "alerte"},
-             {"value": f"{M}{num(gate * 100, 2)}", "label": "point sur tous les joueurs, une fois retirés ceux qui n'ont pas pu voir la porte (perte probable, non prouvée)", "tone": "focus"},
-             {"value": f"{num(k['seen_median_rounds_30'])} → {num(k['seen_median_rounds_40'])}", "label": "parties jouées (médiane) chez les joueurs qui ont pu voir la porte : ils jouent un peu plus, sans revenir plus", "tone": "nuit"},
+             {"value": pct(k['d7_gate_40'], 1), "label": f"des joueurs reviennent après 7 jours quand la porte est au niveau 40, contre {pct(k['d7_gate_30'], 1)} au niveau 30", "tone": "mauvais"},
+             {"value": f"+{num(k['split_gap'])}", "label": "joueurs de plus dans le groupe « niveau 40 », alors que les deux groupes devaient avoir la même taille", "tone": "alerte"},
+             {"value": f"{M}{num(gate * 100, 2)}", "label": "point sur le retour à 7 jours de tous les joueurs, en ne comptant que l'effet de la porte : une baisse probable, pas prouvée", "tone": "alerte"},
+             {"value": num(k["seen_median_rounds_40"]), "label": f"parties jouées (médiane) par ceux qui ont pu voir la porte au niveau 40, contre {num(k['seen_median_rounds_30'])} au niveau 30 : un peu plus de jeu, pas plus de retours", "tone": "nuit"},
          ],
-         "takeaway": "Déplacer la porte au niveau 40 ne fait pas revenir plus de joueurs, et le test ne mesure pas les revenus. "
+         "takeaway": "La porte bloque le joueur, qui doit attendre ou payer pour continuer. La déplacer au niveau 40 ne fait pas revenir plus de joueurs ; le test ne mesure pas les revenus. "
                      "Recommandation : garder la porte au niveau 30, la version actuelle."},
         {"type": "process", "title": "La démarche : vérifier le test avant de lire le résultat",
          "steps": [

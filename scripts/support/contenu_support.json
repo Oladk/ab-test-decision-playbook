@@ -13,30 +13,30 @@
   },
   {
    "type": "stats",
-   "title": "Quatre chiffres résument la décision",
+   "title": "Déplacer la porte ne fait pas revenir plus de joueurs : la garder au niveau 30",
    "stats": [
     {
-     "value": "−0,82",
-     "label": "point de rétention à 7 jours dans le groupe « niveau 40 » (19,02 % à 18,20 %, p = 0,0016)",
-     "tone": "nuit"
+     "value": "18,2 %",
+     "label": "des joueurs reviennent après 7 jours quand la porte est au niveau 40, contre 19,0 % au niveau 30",
+     "tone": "mauvais"
     },
     {
      "value": "+789",
-     "label": "joueurs de plus dans le groupe « niveau 40 » que dans le groupe « niveau 30 » (50,4 % au lieu de 50 %, p = 0,0086)",
+     "label": "joueurs de plus dans le groupe « niveau 40 », alors que les deux groupes devaient avoir la même taille",
      "tone": "alerte"
     },
     {
      "value": "−0,32",
-     "label": "point sur tous les joueurs, une fois retirés ceux qui n'ont pas pu voir la porte (perte probable, non prouvée)",
-     "tone": "focus"
+     "label": "point sur le retour à 7 jours de tous les joueurs, en ne comptant que l'effet de la porte : une baisse probable, pas prouvée",
+     "tone": "alerte"
     },
     {
-     "value": "72 → 75",
-     "label": "parties jouées (médiane) chez les joueurs qui ont pu voir la porte : ils jouent un peu plus, sans revenir plus",
+     "value": "75",
+     "label": "parties jouées (médiane) par ceux qui ont pu voir la porte au niveau 40, contre 72 au niveau 30 : un peu plus de jeu, pas plus de retours",
      "tone": "nuit"
     }
    ],
-   "takeaway": "Déplacer la porte au niveau 40 ne fait pas revenir plus de joueurs, et le test ne mesure pas les revenus. Recommandation : garder la porte au niveau 30, la version actuelle."
+   "takeaway": "La porte bloque le joueur, qui doit attendre ou payer pour continuer. La déplacer au niveau 40 ne fait pas revenir plus de joueurs ; le test ne mesure pas les revenus. Recommandation : garder la porte au niveau 30, la version actuelle."
   },
   {
    "type": "process",
